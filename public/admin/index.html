@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Office · Room &amp; Auditorium Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=1">
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 0}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px 10px 0 0;border:2px solid var(--line);border-bottom:0;background:var(--soft);font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);border-color:var(--ink)}
+.panel{border-top:2px solid var(--ink);padding:18px 0 40px}
+.counts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.counts span{background:var(--soft);border-radius:10px;padding:8px 14px;font-size:14px}
+.counts b{font-size:22px;display:block;line-height:1.1}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Galgotias University · Office</b><nav><a href="/">Public booking page</a><span id="office-user" style="color:var(--mute)"></span><button class="btn" id="logout" hidden>Log out</button></nav></div></header>
+
+
+<main class="wrap" id="login-pane" style="max-width:440px;padding-top:60px" hidden>
+  <h1 style="font-size:36px;margin-bottom:16px">Office login</h1>
+  <form id="login-form" class="card" style="display:grid;gap:12px">
+    <label class="f">Username<input name="u" required autocomplete="username"></label>
+    <label class="f">Password<input name="p" type="password" required autocomplete="current-password"></label>
+    <p class="err" id="login-error"></p>
+    <button class="btn pri">Log in</button>
+  </form>
+</main>
+
+<main class="wrap" id="office-pane" hidden>
+  <h1 style="font-size:clamp(30px,4vw,44px);margin-top:26px">Bookings &amp; room assignment</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="day">Day view</button>
+    <button role="tab" aria-selected="false" data-t="list">All requests</button>
+    <button role="tab" aria-selected="false" data-t="acct">Office logins</button>
+  </div>
+
+  <section class="panel" id="p-day">
+    <div class="tools" style="padding-top:0">
+      <label class="f">Date<span class="navd"><button class="btn" id="prev" type="button" aria-label="Previous day">‹</button><input type="date" id="date"><button class="btn" id="next" type="button" aria-label="Next day">›</button></span></label>
+      <button class="btn" id="today" type="button">Today</button>
+    </div>
+    <p class="status" id="dstat"></p>
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+    <div class="legend"><span style="--k:#555;--b:#555">Confirmed</span><span style="--k:repeating-linear-gradient(135deg,#555 0 4px,#333 4px 8px)">Pending — needs your action</span><span style="--k:var(--bg);--b:var(--line)">Free</span></div>
+  </section>
+
+  <section class="panel" id="p-list" hidden>
+    <div class="counts" id="counts"></div>
+    <div class="tools" style="padding-top:0">
+      <label class="f">From<input type="date" id="from"></label>
+      <label class="f">To<input type="date" id="to"></label>
+      <label class="f">Status<select id="st"><option value="">All</option><option value="pending" selected>Pending</option><option value="confirmed">Confirmed</option><option value="rejected">Rejected</option><option value="cancelled">Cancelled</option></select></label>
+      <label class="f">Search<input id="q" placeholder="Ref, title, organiser, contact"></label>
+      <a class="btn" id="csv" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Download CSV</a>
+    </div>
+    <div class="scroll"><table class="list"><thead><tr><th>Ref</th><th>Date</th><th>Time</th><th>Size</th><th>Room</th><th>Purpose</th><th>Title</th><th>Organiser</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="p-acct" hidden>
+    <div class="two" style="padding-top:0">
+      <form class="card" id="pw" style="display:grid;gap:12px"><h2>Change my password</h2>
+        <label class="f">Current password<input type="password" id="old" autocomplete="current-password"></label>
+        <label class="f">New password (10+ characters)<input type="password" id="new" autocomplete="new-password"></label>
+        <p class="err" id="pwerr"></p><button class="btn pri">Change password</button></form>
+      <form class="card" id="add" style="display:grid;gap:12px"><h2>Add an office login</h2>
+        <label class="f">Username<input id="nu" autocomplete="off"></label>
+        <label class="f">Password (10+ characters)<input type="password" id="np" autocomplete="new-password"></label>
+        <p class="err" id="adderr"></p><button class="btn pri">Add login</button></form>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <h2 id="dt"></h2>
+  <dl class="kv" id="dd"></dl>
+  <div id="dmove" style="margin:16px 0 0">
+    <label class="f">Room<span style="display:flex;gap:8px"><select id="room" style="flex:1"></select><button class="btn" id="mv" type="button">Assign</button></span></label>
+  </div>
+  <label class="f" style="margin:12px 0 0">Note to requester (shown on their status check)<input id="note" maxlength="500"></label>
+  <p class="err" id="derr" style="margin-top:10px"></p>
+  <div class="acts" id="dacts" style="margin-top:16px"></div>
+</dialog>
+<script src="/assets/admin.js?v=2"></script>
+
+</body>
+</html>

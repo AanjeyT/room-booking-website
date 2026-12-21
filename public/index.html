@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room &amp; Auditorium Booking · Galgotias University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Galgotias University</b><nav><a href="#book">Book</a><a href="#status-card">Check status</a><a href="/admin/">Office login</a></nav></div></header>
+
+<section class="wrap hero">
+  <h1>Room &amp; Auditorium Booking</h1>
+  <p>Request a seminar room, hall or auditorium for a meeting, workshop, webinar or PhD viva. Slots run hourly from 8:00 AM to 6:00 PM and must be booked at least 7 days ahead. The office assigns the room and confirms your booking.</p>
+  <div class="metro" aria-hidden="true"><div class="bar"></div>
+    <ol><li>8:00 AM<br>first slot</li><li>36 seats<br>seminar rooms</li><li>90 seats<br>hall</li><li>150 · 250 · 362<br>auditoriums</li><li>6:00 PM<br>last slot ends</li></ol>
+  </div>
+</section>
+
+<section class="wrap" id="book">
+  <div class="tools">
+    <label class="f">Date<span class="navd"><button class="btn" id="prev" type="button" aria-label="Previous day">‹</button><input type="date" id="date"><button class="btn" id="next" type="button" aria-label="Next day">›</button></span></label>
+    <label class="f">Expected attendees<input type="number" id="need" min="1" max="362" placeholder="e.g. 120" style="width:150px"></label>
+  </div>
+  <p class="note" id="rule">Loading…</p>
+  <p class="status" id="status" role="status"></p>
+  <div class="scroll"><table class="grid" id="grid"></table></div>
+  <div class="legend"><span style="--k:var(--bg);--b:var(--line)">Free — tap to select</span><span style="--k:var(--amber)">Your selection</span><span style="--k:var(--soft)">Not bookable</span><span style="--k:#6b7280">Booked</span></div>
+</section>
+
+<section class="wrap two">
+  <div class="card">
+    <h2>Request a booking</h2>
+    <p class="sum" id="sum">Tap free hours for one venue size on the grid above. Hours must be back to back.</p>
+    <form class="grid2" id="f" novalidate>
+      <div class="full"><span style="font-size:13px;font-weight:600;color:var(--mute)">Purpose</span><div class="purp" id="purp"></div></div>
+      <label class="f full">Event title<input id="title" maxlength="150" required></label>
+      <label class="f">Organiser name<input id="organiser" maxlength="100" required></label>
+      <label class="f">Department / school<input id="department" maxlength="100"></label>
+      <label class="f">Email or phone<input id="contact" maxlength="100" required></label>
+      <label class="f">Attendees<input id="attendees" type="number" min="1" max="362" required></label>
+      <label class="f full">Notes (AV, seating, refreshments)<textarea id="notes" rows="2" maxlength="1000"></textarea></label>
+      <p class="err full" id="err"></p>
+      <div class="acts full"><button class="btn pri" id="go" type="submit" disabled>Send request</button><button class="btn" id="clr" type="button">Clear selection</button></div>
+    </form>
+    <div class="ok" id="done" hidden></div>
+  </div>
+  <div class="card" id="status-card">
+    <h2>Check status</h2>
+    <p class="sum">Enter the reference you received and the email or phone you booked with.</p>
+    <form class="grid2" id="sf" novalidate>
+      <label class="f">Reference<input id="sref" placeholder="RB-1A2B3C4D5E6F7A8B" maxlength="19"></label>
+      <label class="f">Email or phone<input id="scontact" maxlength="100"></label>
+      <p class="err full" id="serr"></p>
+      <div class="acts full"><button class="btn pri" type="submit">Check</button></div>
+    </form>
+    <div id="sres" style="margin-top:16px"></div>
+  </div>
+</section>
+<footer><div class="wrap">Galgotias University · Room &amp; Auditorium Booking</div></footer>
+<script src="/assets/app.js?v=1"></script>
+</body>
+</html>
